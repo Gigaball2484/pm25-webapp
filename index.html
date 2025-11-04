@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PM2.5 Tracker | ตรวจสอบคุณภาพอากาศประเทศไทย</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="container">
+        <header class="app-header">
+            <h1>💨 ตรวจสอบคุณภาพอากาศ</h1>
+            <p class="app-subtitle">ติดตามค่าฝุ่น PM2.5 ทั่วประเทศไทยแบบเรียลไทม์</p>
+        </header>
+        
+        <div class="selection-box">
+            <label for="city-selector">เลือกจังหวัดที่ต้องการ:</label>
+            <select id="city-selector">
+                <option value="0" disabled selected>-- กรุณาเลือกจังหวัด --</option>
+            </select>
+        </div>
+
+        <div class="aqi-card initial-state" id="aqi-card">
+            <div class="loading-overlay" id="loading-overlay">
+                <div class="spinner"></div>
+                <p>กำลังโหลดข้อมูล...</p>
+            </div>
+            
+            <div class="header-row">
+                <h2 id="location-name">-- กรุณาเลือกจังหวัด --</h2>
+                <p class="last-updated" id="last-updated">...</p>
+            </div>
+
+            <div class="main-info-area">
+                <div class="aqi-badge">
+                    <div class="aqi-value" id="aqi-value">--</div> 
+                    <div class="aqi-unit">US AQI*</div>
+                </div>
+                
+                <div class="status-wrap">
+                    <p class="status-text" id="status-text">โปรดเลือกจังหวัดในเมนู</p>
+                    <div class="health-icon" id="health-icon">😊</div>
+                </div>
+            </div>
+            
+            <hr class="separator-line">
+
+            <div class="detail-row">
+                <p class="detail-label">สารมลพิษหลัก: --</p>
+                <p class="detail-value" id="detail-info">-- μg/m³</p>
+            </div>
+
+            <div class="weather-row" id="weather-row">
+                <div class="weather-item">
+                    <span class="weather-icon">🌡️</span>
+                    <span id="temp-value">--°</span>
+                </div>
+                <div class="weather-item">
+                    <span class="weather-icon">🌬️</span> 
+                    <span id="wind-value">-- km/h</span>
+                </div>
+                <div class="weather-item">
+                    <span class="weather-icon">💧</span>
+                    <span id="humid-value">-- %</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button id="refresh-button" class="refresh-btn">
+                <span class="btn-icon">🔄</span>
+                <span class="btn-text">ดึงข้อมูลล่าสุด</span>
+            </button>
+            
+            <button id="location-button" class="location-btn">
+                <span class="btn-icon">📍</span>
+                <span class="btn-text">ตำแหน่งปัจจุบัน</span>
+            </button>
+        </div>
+        
+        <p class="footnote">* US AQI: ดัชนีคุณภาพอากาศตามมาตรฐานสหรัฐอเมริกา</p>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
